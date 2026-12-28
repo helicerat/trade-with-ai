@@ -1,10 +1,10 @@
 <p align="center">
-  <img src="docs/cover.png" width="440" alt="A Complete Roadmap to Trade with AI in 2027. 7 Jobs for Claude, 1 for You">
+  <img src="docs/cover.png" width="440" alt="A Complete Roadmap to Trade with AI in 2027. From Your First Idea to Your First Trade">
 </p>
 
 # A Complete Roadmap to Trade with AI in 2027
 
-**7 jobs for Claude, 1 for you.**
+**From your first idea to your first trade.**
 
 This is a way to test a trading idea before you put money on it. You bring the idea, Claude does the work, and small scripts check Claude.
 
