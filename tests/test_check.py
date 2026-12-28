@@ -42,7 +42,7 @@ def run(folder, what, *extra):
     return p.returncode, p.stdout + p.stderr
 
 
-@pytest.mark.parametrize("code,word", [(HONEST, "same answer on"), (CHEAT, "reads the future"), (SNEAKY, "reads the future")])
+@pytest.mark.parametrize("code,word", [(HONEST, "same answer on"), (CHEAT, "uses prices from the future"), (SNEAKY, "uses prices from the future")])
 def test_the_future_check(tmp_path, code, word):
     market(tmp_path)
     (tmp_path / "strategy.py").write_text(code)
@@ -54,12 +54,19 @@ def test_a_rule_that_peeks_fails_even_when_it_looks_great(tmp_path):
     (tmp_path / "strategy.py").write_text(CHEAT)
     code, out = run(tmp_path, "rule")
     assert code == 1 and "nothing below counts" in out
+    assert "means stop" in out and "alphadesk audit" not in out
+
+
+def test_it_says_when_doing_nothing_was_better(tmp_path):
+    market(tmp_path, drift=0.001)
+    (tmp_path / "strategy.py").write_text(HONEST.replace("rolling(50)", "rolling(3)"))
+    assert "just holding made more money" in run(tmp_path, "rule")[1]
 
 
 def test_holding_the_market_is_not_a_rule(tmp_path):
     market(tmp_path)
     (tmp_path / "strategy.py").write_text(ALWAYS)
-    assert "That's the market, not a rule" in run(tmp_path, "rule")[1]
+    assert "no rule to test" in run(tmp_path, "rule")[1]
 
 
 def test_monkeys_let_1_empty_rule_in_20_through():
@@ -95,7 +102,7 @@ def test_prices_with_holes_and_repeats(tmp_path):
     code, out = run(tmp_path, "prices")
     assert code == 1 and "appear twice" in out
     df.drop(index=range(100, 160)).to_csv(p, index=False)
-    assert "holes longer" in run(tmp_path, "prices")[1]
+    assert "hole longer" in run(tmp_path, "prices")[1]
     df.assign(close=df["close"].where(df.index != 50, 0)).to_csv(p, index=False)
     assert run(tmp_path, "prices")[0] == 1
     (tmp_path / "strategy.py").write_text(HONEST)
@@ -106,9 +113,9 @@ def test_size_gets_smaller_with_the_limit(tmp_path):
     market(tmp_path)
     (tmp_path / "strategy.py").write_text(HONEST)
     run(tmp_path, "rule")
-    out = [run(tmp_path, "size", "--limit", str(x))[1] for x in (3, 90)]
-    small, full = (int(o.split("put in ")[1].split("%")[0]) for o in out)
-    assert small < 60 and full == 100
+    small, full = (run(tmp_path, "size", "--limit", str(x))[1] for x in (3, 90))
+    assert int(small.split("put in ")[1].split("%")[0]) < 60
+    assert "all of the money" in full
     assert run(tmp_path, "size")[0] == 1
 
 
@@ -141,6 +148,28 @@ def test_live_reads_a_note_and_days_without_a_price(tmp_path):
                   "note": ["skipped, was on a plane"] + [""] * 24}).to_csv(tmp_path / "orders.csv", index=False)
     code, out = run(tmp_path, "live")
     assert code == 0 and "all 25 days match" in out and "nan" not in out
+
+
+def test_live_survives_a_dividend_and_a_missing_price(tmp_path):
+    market(tmp_path)
+    (tmp_path / "strategy.py").write_text(HONEST)
+    run(tmp_path, "rule")
+    prices = check.load_prices(tmp_path)
+    pos = check.load_rule(tmp_path)(prices)
+    last = prices.index[-60:]
+    seen = prices["close"][last].to_numpy()
+    orders = pd.DataFrame({"date": last.strftime("%Y-%m-%d"), "position": pos[last].to_numpy(), "close": seen, "price": seen})
+    assert pos[last].diff().abs().sum() > 0
+    shifted = prices.reset_index()
+    shifted["close"] *= 0.98
+    shifted.to_csv(tmp_path / "prices.csv", index=False)
+    orders.to_csv(tmp_path / "orders.csv", index=False)
+    assert "on average 0.00%" in run(tmp_path, "live")[1]
+    orders.drop(columns="close").to_csv(tmp_path / "orders.csv", index=False)
+    assert "on average 0.00%" not in run(tmp_path, "live")[1]
+    orders.assign(price="").to_csv(tmp_path / "orders.csv", index=False)
+    code, out = run(tmp_path, "live")
+    assert "can't be checked" in out and "nan" not in out
 
 
 def test_today(tmp_path):

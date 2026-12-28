@@ -1,3 +1,3 @@
 numpy>=1.24
 pandas>=2.0
-alphadesk @ git+https://github.com/helicerat/alphadesk
+alphadesk @ https://github.com/helicerat/alphadesk/archive/refs/heads/main.zip
