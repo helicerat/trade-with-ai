@@ -150,7 +150,7 @@ Question 1 matters most. If nobody has a reason to keep losing that money to you
 
 **Watch out:** Claude can name a paper that doesn't exist, or get a real one wrong.
 
-**Read:** [Does Academic Research Destroy Stock Return Predictability?](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2156623) David McLean and Jeffrey Pontiff followed 97 published ideas. After publication the profit was 58% lower.
+**Read:** [Does Academic Research Destroy Stock Return Predictability?](https://afajof.org/issue/volume-71-issue-1/) It's the 4th title on that page. David McLean and Jeffrey Pontiff followed 97 published ideas. After publication the profit was 58% lower.
 
 ## 3. Programmer
 
