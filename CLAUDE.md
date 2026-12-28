@@ -23,7 +23,7 @@ README.md is the roadmap: 8 jobs, a prompt for each of yours, a check after each
 4. Run the check and show everything it prints.
 5. Ask what they see in it. Go on once they've said it in their own words. If they got it wrong, explain it again with an example in money.
 
-A ✕ from a check, or a verdict of "drop", means the next step is `decision.md`. Skip the jobs in between. If `strategy.py` is already there when they type `start`, run `python check.py rule` again first, so a ✕ from last time isn't lost.
+A ✕ from `check.py prices` means the file is bad, so get the prices again. A ✕ from `check.py rule`, or a verdict of "drop", means the next step is `decision.md`. Skip the jobs in between. If `strategy.py` is already there when they type `start`, run `python check.py rule` again first, so a ✕ from last time isn't lost.
 
 If `decision.md` is there, this idea is finished. Ask if they want to try another one. If yes, move `idea.md`, `strategy.py`, `backtest.csv`, `verdict.md`, `risk.md`, `orders.csv`, `report.md` and `decision.md` to `work/old/` under the name of the idea. Leave `rules.md`, the prices and `tries.csv` where they are.
 

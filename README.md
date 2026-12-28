@@ -32,7 +32,7 @@ $ python check.py rule --folder example
 
 The rule made 1.9% a year. Buying once and never selling made 10.2%.
 
-Then the script sent in 1,000 monkeys. They own the market as often as the rule does, but on random dates, and 650 of them did better. So waiting for 3 red days was no better than picking dates at random. The idea stops here, before it costs you money.
+Then the script sent in 1,000 monkeys. They own the market as often as the rule does, but on random dates, and 641 of them did better. So waiting for 3 red days was no better than picking dates at random. The idea stops here, before it costs you money.
 
 ## Start
 
@@ -73,6 +73,8 @@ Then type `start`. Claude asks you 4 questions and takes you through the jobs in
 | 8 | **You** | say yes or no | `decision.md` | |
 
 The files are saved in a folder called `work` on your computer. Git skips that folder, so they won't end up on GitHub.
+
+Job 6 takes a month, with 1 short visit a day. Do the rest at your own pace.
 
 ## Before job 1
 
