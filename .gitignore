@@ -1,0 +1,11 @@
+# yours, stays on your computer
+work/
+
+# downloaded or computed
+example/prices.csv
+example/backtest.csv
+
+.venv/
+__pycache__/
+.pytest_cache/
+.claude/settings.local.json
